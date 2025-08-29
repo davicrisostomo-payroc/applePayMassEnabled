@@ -1,0 +1,389 @@
+<html><head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <meta name="csrf-token" content="lgKULpRpJkKT7ctcjsRI3zMdWZE1dpheXQw95MnL">
+        </head><body class=""><input type="hidden" id="base_url" name="base_url" value="https://services.rocpos.com">
+        
+        <link rel="stylesheet" type="text/css" href="https://services.rocpos.com/public/css/pay-new.css?v=20250714">
+        <link rel="stylesheet" type="text/css" href="https://services.rocpos.com/public/css/pay-resposinve.css?v=20250714">
+        <link rel="stylesheet" type="text/css" href="https://services.rocpos.com/public/css/quick-charge-fix.css?v=20250714">
+        <link rel="stylesheet" type="text/css" href="https://services.rocpos.com/public/css/new-theme-light-color.css?v=20250714">
+        <link rel="stylesheet" type="text/css" href="https://services.rocpos.com/public/css/new-theme.css?v=20250714">
+        <link rel="stylesheet" type="text/css" href="https://services.rocpos.com/public/css/bootstrap.css?v=20250714">
+        <link rel="stylesheet" type="text/css" href="https://services.rocpos.com/public/css/main_style_new.css?v=20250714">
+        <link rel="stylesheet" type="text/css" href="https://services.rocpos.com/public/css/metis_icon.css?v=20250714">
+        <link rel="stylesheet" href="https://partnerportal.metispro.com/public/white-label/css/payroc-theme-q-charge-new2.css">
+        
+        <style>
+            [style*="--aspect-ratio"] > :first-child {
+  width: 100%;
+}
+[style*="--aspect-ratio"] > img {
+  height: auto;
+}
+@supports (--custom:property) {
+  [style*="--aspect-ratio"] {
+    position: relative;
+  }
+  [style*="--aspect-ratio"]::before {
+    content: "";
+    display: block;
+    padding-bottom: calc(100% / (var(--aspect-ratio)));
+  }
+  [style*="--aspect-ratio"] > :first-child {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+  }
+}
+        </style>
+        
+    
+
+    
+        
+                <input type="hidden" id="enableTipPrompt" value="1">
+        <input type="hidden" id="applyTipOnSubtotal" value="0">
+        <!--Worldnet Payment Modal-->
+        <div class="modal-dialog modal-md full-in-mob" id="iframeModal" style="">
+            <div class="modal-content">
+                <!--<div class="modal-body p-0">
+                
+                    <iframe id="iframe" src="" style="border: none; width: 100%;" height="785"></iframe>
+                
+                </div>-->
+                <div style="--aspect-ratio: 16/20;">
+                    <iframe src="https://payments.worldnettps.com/merchant/paymentpage?INIFRAME=Y&amp;PAYMENTOPTIONS=CARD&amp;TERMINALID=256832001&amp;SECURECARDMERCHANTREF=Jzsjv719DQ6tnCHe&amp;ORDERID=afFoeZ2psDPKHwzA5qYExNLb&amp;AMOUNT=0.23&amp;DATETIME=17-07-2025:03:19:19:1919&amp;RECEIPTPAGEURL=https://services.rocpos.com/virtual-terminal/wpsuccess&amp;CURRENCY=USD&amp;HASH=038f4a04453af99d913edf4e317ab390c305d0615cd1a688d71e4e8bb5ce520724edfd04fe8ac2025ada5650ba2bc22457790482c5d3d28a9c69b446d004c0b1&amp;BUCKET=quantic&amp;locationID=79166BD3-E0BD-42E8-9649-9DE4CC851306&amp;commChannel=C7731&amp;tipAmount=0.22&amp;enableConsumerChoice=1&amp;enableCashDiscount=0&amp;cashDiscountLabel=&amp;cashDiscountValue=&amp;orderID=DF39E3B6-0602-4898-BDA6-CCC7B1D4DFE1&amp;checkID=DC70EB74-01C5-452C-9D04-E224536D7480&amp;timeZone=America/Chicago&amp;isInvoicePay=1&amp;businessName=ASHLEY ROC SERVICES&amp;businessLogo=https://partnerportal.metispro.com/public/images/img_box.png&amp;surcharge=0&amp;surchargeDisplayName=Consumer Choice&amp;surchargeValue=3&amp;balanceDue=0&amp;gatewayID=0D69A9E1-C0F2-4E61-9547-CB9B1C090BE2&amp;isDepositPay=0&amp;linkID=&amp;empID=16870191-2827-4B43-B28C-AB20C403D9BA&amp;roleID=C88B4170-5316-41D3-A3F0-4BA2B550FFA3" width="1600" height="900" frameborder="0" id="iframe">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+        <!--Worldnet Payment Modal-->
+        
+        
+<!----invoicePaymentModal---->
+<div id="invoicePaymentModal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" data-backdrop="static" data-keyboard="false" style="display: none;" aria-hidden="true">
+    <div class="modal-dialog modal-md full-in-mob">
+        <div class="modal-content">
+            <div class="modal-header header-with-btn">
+                <h5 class="text-center">Invoice Payment</h5>
+            </div>
+            
+            <div class="modal-body">
+                <div class="card border-0">
+                    <div class="card-body p-0">
+                        <i class="card-icon fal fa-cash-register"></i>
+                                                <h2 class="card-title">Total Invoice $0.00</h2>
+                        <div class="form-row">
+                            <div class="col-md-12 mb-3">
+                                <div class="input-group">
+                                    <input type="hidden" id="tenderedAmount" value="" class="form-control" placeholder="Enter Amount">
+                                </div>
+                            </div>
+
+                            <div class="col-md-12  mb-3">
+                                <button type="button" class="btn btn-primary mb-2" onclick="payTendered()" id="payTenderedBtn">Pay $<span id="invoiceAMT">0.00 </span></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>   
+            </div>
+        </div>
+    </div>
+</div>
+<!---invoicePaymentModal---->
+
+<!-- Tip Modal-->
+<div id="tipModal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" data-backdrop="static" data-keyboard="false" style="display: none;" aria-hidden="true">
+    <div class="modal-dialog modal-md full-in-mob">
+        <div class="modal-content" style="height: 300px">
+            <div class="modal-header header-with-btn">
+                <h5 class="text-center">Add Tip</h5>
+            </div>
+
+            <div class="modal-body" style="padding-top: 0px;">
+                
+                
+                    <div class="tab-content" id="pills-tabContent">
+                        
+
+
+
+                        <!--Pre Defined-->
+                        
+<!--                        <h4 class="fts-16 cl-main ptt-10 text-center form-row border-top mt-4 pt-2"> Pre-Defined Tip </h4>-->
+                        <div class="form-row mb-2">
+                          <ul class="outline-btn-list">
+                                                                                                                      <li><a href="javascript:void(0)" class="btn_pre_discount preDefinedTip" iscustom="0" tipvalue="10" tiptype="PCT">10%</a></li>
+                                                                                                                        <li><a href="javascript:void(0)" class="btn_pre_discount preDefinedTip" iscustom="0" tipvalue="15" tiptype="PCT">15%</a></li>
+                                                                                                                        <li><a href="javascript:void(0)" class="btn_pre_discount preDefinedTip" iscustom="0" tipvalue="18" tiptype="PCT">18%</a></li>
+                                                                                                                        <li><a href="javascript:void(0)" class="btn_pre_discount preDefinedTip act-v-btn" iscustom="0" tipvalue="20" tiptype="PCT">20%</a></li>
+                                                                                                                        <li>
+                                  <input maxlength="2" style="border-radius: 8px; border:1px solid #D1D1D1; padding-left: 10px; width:85px;" class="preDefinedCustomTip" iscustom="1" tipvalue="0" tiptype="PCT" placeholder="Custom %">
+                              </li>
+                                                                                         <li><a href="javascript:void(0)" class="btn_pre_discount notip">No Tip</a></li>
+                          </ul>
+                        </div>
+
+                        <!--Pre Defined -->
+                        
+                        <div class="form-row mt-4">
+                           <div class="col-md-3" style="padding-left: 0px !important;">
+                              <div class="form-group mb-2 discount-input-i">
+                                 <input type="text" style="padding-left: 10px; background-color: #D8DBDE !important;" id="tipAmount" value="0.00" class="form-control" placeholder="" autocomplete="off" readonly="">
+                                 <i class="mp_cash-management"></i>
+                              </div>
+                           </div>
+                        </div>
+
+                  </div>
+                  <div class="btm_fixed_btn pos_in z_in bg-white">
+                     <div class="container-fluid">
+                        <div class="row">
+                           <div class="col-4 text-left  pt-2">
+                              <a href="#" style="text-decoration: none;" class="cancel_btn_set mr-3" data-dismiss="modal" aria-label="Close">Cancel </a>
+                           </div>
+                           <div class="col-4 text-center">
+                           </div>
+                           <div class="col-4">
+                              <a href="javascript:void(0)" style="text-decoration: none;" onclick="tipAdd()" class="save_btn_set"> Apply </a>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+                
+                
+            </div> 
+        </div>
+    </div>
+</div>
+<!--Tip Modal-->
+
+        
+    
+    
+ <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.1/jquery.min.js?v=20250714"></script>
+
+<script src="https://services.rocpos.com/public/js/bootstrap.js?v=20250714" type="text/javascript"></script>
+<script src="https://services.rocpos.com/public/js/quick-charge.js?v=20250714" type="text/javascript"></script>
+<script>
+    $('#tipAmount, #tenderedAmount').keypress(function (e) {
+        if (String.fromCharCode(e.keyCode).match(/[^0-9\\.]+/g, '')) return false;
+    });
+    //window.parent.onbeforeunload = function() { return "Your work will be lost."; };
+    //window.onhashchange = function() {
+    // //blah blah blah
+    // console.log("refresh");
+    //};
+        $("#invoicePaymentModal").modal('show');  
+        
+
+
+function tipAdd(){
+    var url = $("#base_url").val();
+    let tipAmount=0;
+    let tenderedAmount = 0;
+    if($("#tipAmount").val() != ""){
+        tipAmount = parseFloat($("#tipAmount").val());
+    }
+    if($("#tenderedAmount").val() != ""){
+        tenderedAmount = parseFloat($("#tenderedAmount").val());
+    }
+        $.ajaxSetup({
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            }
+        });
+        var datajsn = '{"locationID":"79166BD3-E0BD-42E8-9649-9DE4CC851306","commChannel":"C7731","connID":"quantic","dateTime":"2025-01-09","enableConsumerChoice":"1","enableCashDiscount":"0","orderID":"DF39E3B6-0602-4898-BDA6-CCC7B1D4DFE1","checkID":"DC70EB74-01C5-452C-9D04-E224536D7480","empID":"16870191-2827-4B43-B28C-AB20C403D9BA","roleID":"C88B4170-5316-41D3-A3F0-4BA2B550FFA3","enableCreditSurcharge":"1","paymentOption":"CARD","enableTipPrompt":1,"surchargeDisplayName":"Consumer Choice","gatewayID":"0D69A9E1-C0F2-4E61-9547-CB9B1C090BE2","surchargeValue":3,"businessName":"ASHLEY ROC SERVICES","businessLogo":"https://partnerportal.metispro.com/public/images/img_box.png","timezone":"America/Chicago","currency":"$","preDefinedTips":[{"isCustom":0,"status":1,"tipID":"A50C0D0D-1023-49C5-A98B-B9C14E21E875","tipLabel":"10%","tipType":"PCT","value":10},{"isCustom":0,"status":1,"tipID":"6F7DA735-3A72-4C03-93BB-48DFB08F0BD1","tipLabel":"15%","tipType":"PCT","value":15},{"isCustom":0,"status":1,"tipID":"B2B479A1-FE6E-46CE-A2B0-17AEB8675D2C","tipLabel":"18%","tipType":"PCT","value":18},{"isCustom":0,"status":1,"tipID":"DAE2749B-36E4-4CA6-A80B-334FAB2F4694","tipLabel":"20%","tipType":"PCT","value":20},{"isCustom":1,"status":1,"tipID":"09A7EE89-D5FE-4CB6-AE73-7E834CEC0AC1","tipLabel":"Custom","tipType":"PCT","value":0}],"orderData":{"adjustedAmount":0,"appType":"webPOS","balanceAmount":0,"closeType":"paid","commChannel":"AC7731","createdBy":"16870191-2827-4B43-B28C-AB20C403D9BA","custEmail":"cmaxj.85+debit@gmail.com","custPhoneNum":"3031231234","customField":[{"cfType":"chargeInvoice","displayName":"Job Number","fieldName":"job_number","value":"1234567"}],"customerID":"2E7F76BA-F2DE-474B-B0E9-7D591B5753A5","customerName":"Chris Jennings","dateClosed":1736455334000,"dateCreated":1736452585000,"depositList":[],"empName":"Charge Admin","estimateStatus":0,"isClosed":1,"isCustomField":0,"isEstimate":0,"isInvoiced":1,"isRecurring":0,"locationID":"79166BD3-E0BD-42E8-9649-9DE4CC851306","netTerm":1,"orderID":"DF39E3B6-0602-4898-BDA6-CCC7B1D4DFE1","orderNumber":"638","paidAmount":1.1,"paidType":["creditCard"],"refNumber":"CA637","roleID":"C88B4170-5316-41D3-A3F0-4BA2B550FFA3","saleReceivingEmp":"16870191-2827-4B43-B28C-AB20C403D9BA","subTotal":1,"tax":0.1,"total":1.1,"totalDiscount":0,"totalSurcharge":0.03,"totalTip":0},"amount":"0.00","bucketName":"quantic","balanceDue":0,"surcharge":0,"totalSurcharge":0,"cashDiscount":0,"isDepositPay":0}';
+        //var datajsnst = JSON.stringify(datajsn);
+        $.ajax({
+            type: "POST",
+            url: url+'/wpurl',
+            data: {data:datajsn,tipAmount:tipAmount,tenderedAmount:tenderedAmount},
+//            beforeSend: function () {
+//                $('.loading').show();
+//            },
+            success: function (data) {
+                $("#tipModal").modal("hide");
+                $("#invoicePaymentModal").modal("hide");
+                $("#iframeModal").show();
+                $("#iframe").attr("src",data);
+            }
+        });
+    
+}
+
+function payTendered(){
+    var url = $("#base_url").val();
+    let amount = 0;
+    let balanceDue = '0.00';
+    let balanceDueCash1 = '0.00';
+    let tipAmount=0;
+    let tenderedAmount = 0;
+    var balanceDueCash = parseFloat(balanceDueCash1.replace(',', ''));
+    if(parseFloat(balanceDue)>0){
+        amount = parseFloat(balanceDue.replace(',', ''));//parseFloat(balanceDue);
+    }
+    if($("#tenderedAmount").val() != ""){
+        tenderedAmount = parseFloat($("#tenderedAmount").val());
+    }
+    if(tenderedAmount>balanceDueCash){
+        alert("Please enter valid amount.");
+        return false;
+    }
+    
+    //Tip on full Payment only START
+    let isFullPayment = 0;
+    if(tenderedAmount == 0 || tenderedAmount == balanceDueCash){
+        isFullPayment = 1;
+    }
+    //Tip on full Payment only END
+    
+    if($("#enableTipPrompt").val() == 1 && isFullPayment == 1){
+        $("#tipModal").modal("show");
+        return false;
+    }
+    if($("#tipAmount").val() != ""){
+        tipAmount = parseFloat($("#tipAmount").val());
+    }
+    
+        $.ajaxSetup({
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            }
+        });
+        var datajsn = '{"locationID":"79166BD3-E0BD-42E8-9649-9DE4CC851306","commChannel":"C7731","connID":"quantic","dateTime":"2025-01-09","enableConsumerChoice":"1","enableCashDiscount":"0","orderID":"DF39E3B6-0602-4898-BDA6-CCC7B1D4DFE1","checkID":"DC70EB74-01C5-452C-9D04-E224536D7480","empID":"16870191-2827-4B43-B28C-AB20C403D9BA","roleID":"C88B4170-5316-41D3-A3F0-4BA2B550FFA3","enableCreditSurcharge":"1","paymentOption":"CARD","enableTipPrompt":1,"surchargeDisplayName":"Consumer Choice","gatewayID":"0D69A9E1-C0F2-4E61-9547-CB9B1C090BE2","surchargeValue":3,"businessName":"ASHLEY ROC SERVICES","businessLogo":"https://partnerportal.metispro.com/public/images/img_box.png","timezone":"America/Chicago","currency":"$","preDefinedTips":[{"isCustom":0,"status":1,"tipID":"A50C0D0D-1023-49C5-A98B-B9C14E21E875","tipLabel":"10%","tipType":"PCT","value":10},{"isCustom":0,"status":1,"tipID":"6F7DA735-3A72-4C03-93BB-48DFB08F0BD1","tipLabel":"15%","tipType":"PCT","value":15},{"isCustom":0,"status":1,"tipID":"B2B479A1-FE6E-46CE-A2B0-17AEB8675D2C","tipLabel":"18%","tipType":"PCT","value":18},{"isCustom":0,"status":1,"tipID":"DAE2749B-36E4-4CA6-A80B-334FAB2F4694","tipLabel":"20%","tipType":"PCT","value":20},{"isCustom":1,"status":1,"tipID":"09A7EE89-D5FE-4CB6-AE73-7E834CEC0AC1","tipLabel":"Custom","tipType":"PCT","value":0}],"orderData":{"adjustedAmount":0,"appType":"webPOS","balanceAmount":0,"closeType":"paid","commChannel":"AC7731","createdBy":"16870191-2827-4B43-B28C-AB20C403D9BA","custEmail":"cmaxj.85+debit@gmail.com","custPhoneNum":"3031231234","customField":[{"cfType":"chargeInvoice","displayName":"Job Number","fieldName":"job_number","value":"1234567"}],"customerID":"2E7F76BA-F2DE-474B-B0E9-7D591B5753A5","customerName":"Chris Jennings","dateClosed":1736455334000,"dateCreated":1736452585000,"depositList":[],"empName":"Charge Admin","estimateStatus":0,"isClosed":1,"isCustomField":0,"isEstimate":0,"isInvoiced":1,"isRecurring":0,"locationID":"79166BD3-E0BD-42E8-9649-9DE4CC851306","netTerm":1,"orderID":"DF39E3B6-0602-4898-BDA6-CCC7B1D4DFE1","orderNumber":"638","paidAmount":1.1,"paidType":["creditCard"],"refNumber":"CA637","roleID":"C88B4170-5316-41D3-A3F0-4BA2B550FFA3","saleReceivingEmp":"16870191-2827-4B43-B28C-AB20C403D9BA","subTotal":1,"tax":0.1,"total":1.1,"totalDiscount":0,"totalSurcharge":0.03,"totalTip":0},"amount":"0.00","bucketName":"quantic","balanceDue":0,"surcharge":0,"totalSurcharge":0,"cashDiscount":0,"isDepositPay":0}';
+        //var datajsnst = JSON.stringify(datajsn);
+        $.ajax({
+            type: "POST",
+            url: url+'/wpurl',
+            data: {data:datajsn,tipAmount:tipAmount,tenderedAmount:tenderedAmount},
+//            beforeSend: function () {
+//                $('.loading').show();
+//            },
+            success: function (data) {
+                $("#invoicePaymentModal").modal("hide");
+                $("#iframeModal").show();
+                $("#iframe").attr("src",data);
+            }
+        });
+}
+
+$("body").on("keyup", "#tenderedAmount", function(){
+    let enteredAmount = 0;
+    let amount = 0;
+    let balanceDue1 = '0.00';
+    var balanceDue = balanceDue1.replace(",", "");
+    let remAmount = 0;
+    let tenderedAmount = 0;
+    if(parseFloat($(this).val()) >0){
+        enteredAmount = parseFloat($(this).val());
+        tenderedAmount = parseFloat($(this).val());
+    }
+    if(parseFloat(balanceDue)>0){
+        amount = parseFloat(balanceDue);
+    }
+    //alert(tenderedAmount);
+    //alert(balanceDue);
+    if(tenderedAmount>0 && tenderedAmount<amount){
+        $("#invoiceAMT").text(tenderedAmount.toFixed(2));
+    }else{
+        $("#invoiceAMT").text(amount.toFixed(2));
+    }
+    
+});
+
+function calculateTip(tipValue,tipType,isCustom){
+    let applyTipOnSubtotal = $("#applyTipOnSubtotal").val();
+    let selectedPaymentMethod = 'CARD';
+    let surchargeValue = 3;
+    let enableCreditSurcharge = 1;
+    let surcharge = 0;
+    let tax = 0.1;
+    let cashDiscount = 0;
+    let balanceDue = 0;
+    let subTotal = 1;
+    let totalDiscount = 0;
+    
+    if(applyTipOnSubtotal==1){
+        //var amount = '-0.1';
+        var amount = balanceDue-cashDiscount-tax+surcharge;
+    } else {
+        //var amount = '0';
+        var amount = balanceDue-cashDiscount+surcharge;
+    }
+    //let amount = '0';
+    
+    //console.log(selectedPaymentMethod);return false;
+    //console.log(ach_amount);return false;
+    
+    if(parseFloat($("#tenderedAmount").val())>0){
+        amount = parseFloat($("#tenderedAmount").val());
+        if(enableCreditSurcharge == 1 && surchargeValue>0){
+            amount = amount+(amount*surchargeValue)/100;
+        }
+    }
+    
+    if(tipType == "AMT"){
+        $("#tipAmount").val(tipValue.toFixed(2));
+    }
+    //new code tip for final amount
+    amount = subTotal-totalDiscount+tax;
+    if(enableCreditSurcharge == 1 && surchargeValue>0){
+        amount = amount+(amount*surchargeValue)/100;
+    }
+    //new code tip for final amount
+    //
+    //console.log(amount);
+    if(tipType == "PCT"){
+        if(selectedPaymentMethod == "BANK_TRANSFER"){
+            amount = subTotal-totalDiscount+tax;
+            let achtipamt = ((amount)*tipValue)/100;
+            $("#tipAmount").val(achtipamt.toFixed(2));
+        }
+        if(selectedPaymentMethod == "CARD"){
+            let cardtipamt = ((amount)*tipValue)/100;
+            
+            $("#tipAmount").val(cardtipamt.toFixed(2));
+        }
+    }
+}
+
+$("body").on("click", ".preDefinedTip", function(){
+    let tipValue = parseFloat($(this).attr("tipValue"));
+    let tipType = $(this).attr("tipType");
+    let isCustom = $(this).attr("isCustom");
+    calculateTip(tipValue,tipType,isCustom);
+});
+
+$("body").on("keyup", ".preDefinedCustomTip", function(){
+    $(".preDefinedTip").removeClass("act-v-btn");
+    let tipValue = $(this).val();
+    
+    if(tipValue == ""){
+        tipValue = 0;
+    }else{
+        tipValue = parseFloat($(this).val());
+    }
+    
+    let tipType = $(this).attr("tipType");
+    let isCustom = $(this).attr("isCustom");
+  
+    calculateTip(tipValue,tipType,isCustom);
+});
+
+$("body").on("click", ".notip", function(){
+    $("#tipAmount").val(0);
+});
+
+$("#mobilephone, #workphone, #discountPer, #discountAmt, #tipAmount,#tenderedAmount, .preDefinedCustomTip").keypress(function (e) {
+        if (String.fromCharCode(e.keyCode).match(/[^0-9\\.]+/g, ''))
+            return false;
+        // /[^0-9]/g
+    });
+</script>
+
+</body></html>
